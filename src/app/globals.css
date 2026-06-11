@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --canvas: #f7fbff;
+  --canvas-muted: #f4f9ff;
+  --canvas-deep: #eef6ff;
+  --surface: #ffffff;
+  --foreground: #1e293b;
+  --muted: #64748b;
+  --border: #dde8f4;
+  --hover: #eef6ff;
+  --primary: #3b82f6;
+  --radius: 12px;
+  --radius-card: 16px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--canvas);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--foreground);
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .enterprise-input {
+    @apply h-10 w-full rounded-xl border border-border/90 bg-surface px-3.5 text-sm font-normal text-foreground shadow-xs transition duration-200 placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  }
+
+  .enterprise-card {
+    @apply rounded-[16px] border border-border/90 bg-surface shadow-card;
+  }
+
+  .enterprise-table-row {
+    @apply border-b border-border/70 transition-colors duration-200 last:border-0 hover:bg-hover/80;
+  }
+
+  .page-section-title {
+    @apply font-display text-base font-semibold tracking-tight text-foreground;
+  }
+
+  .page-section-desc {
+    @apply text-[13px] font-normal leading-relaxed text-muted;
+  }
+
+  .dashboard-welcome,
+  .page-hero {
+    @apply rounded-[16px] border border-primary/15 p-6 md:p-8;
+    background: linear-gradient(135deg, #f4f9ff 0%, #eef6ff 45%, #e8f2ff 100%);
+  }
+
+  .auth-welcome-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(30, 64, 120, 0.55) 45%,
+      rgba(59, 130, 246, 0.35) 100%
+    );
+  }
+
+  .auth-form-panel {
+    box-shadow:
+      0 4px 24px rgba(15, 23, 42, 0.08),
+      0 12px 48px rgba(30, 64, 120, 0.12);
+  }
+}
